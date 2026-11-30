@@ -1,4 +1,5 @@
 <?php
+
 // SymfonyCacheAdapterTest.php
 // Unit tests for the SymfonyCacheAdapterImpl.
 

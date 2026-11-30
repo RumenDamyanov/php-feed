@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="PHP Feed">
+    <description>Coding standards for the PHP Feed package</description>
+
+    <arg value="p"/>
+    <arg name="colors"/>
+    <arg value="s"/>
+
+    <file>src</file>
+    <file>tests</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/build/*</exclude-pattern>
+
+    <rule ref="PSR12">
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+
+    <!-- Pest boot files, empty adapter placeholders, and file-level covers blocks. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>*/tests/*</exclude-pattern>
+    </rule>
+    <rule ref="PSR12.Files.FileHeader">
+        <exclude-pattern>*/tests/*</exclude-pattern>
+    </rule>
+    <rule ref="Internal.NoCodeFound">
+        <exclude-pattern>*/tests/*</exclude-pattern>
+    </rule>
+</ruleset>

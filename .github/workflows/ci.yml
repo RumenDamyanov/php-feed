@@ -10,32 +10,38 @@ on:
     branches: [ master, develop ]
 
 jobs:
-  pest:
+  test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.3', '8.4', '8.5']
+        php: ['8.3', '8.4', '8.5']
     steps:
       - uses: actions/checkout@v7
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
-          coverage: ${{ matrix.php-version == '8.4' && 'xdebug' || 'none' }}
+          php-version: ${{ matrix.php }}
+          coverage: ${{ matrix.php == '8.4' && 'xdebug' || 'none' }}
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.composer/cache/files
+          key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
+          restore-keys: |
+            dependencies-php-${{ matrix.php }}-composer-
       - name: Install dependencies
         run: composer update --prefer-dist --no-interaction --no-progress
       - name: Run Pest
-        if: matrix.php-version != '8.4'
-        run: ./vendor/bin/pest --no-coverage
+        if: matrix.php != '8.4'
+        run: vendor/bin/pest --no-coverage
       - name: Run Pest with coverage
-        if: matrix.php-version == '8.4'
-        run: ./vendor/bin/pest --coverage --coverage-clover=coverage.xml
+        if: matrix.php == '8.4'
+        run: vendor/bin/pest --coverage --coverage-clover=coverage.xml
       - name: Upload coverage to Codecov
-        if: matrix.php-version == '8.4'
+        if: matrix.php == '8.4'
         uses: codecov/codecov-action@v7
         with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: true
-          verbose: true
-          token: ${{ secrets.CODECOV_TOKEN }}

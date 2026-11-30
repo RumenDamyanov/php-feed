@@ -13,3 +13,14 @@ Thumbs.db
 /build
 /html
 --cache-directory/
+/vendor/
+coverage.xml
+/build/
+/wiki/
+/.ai/
+/.cursor/
+/.vscode/
+.phpunit.cache/
+.phpstan.cache/
+.phpcs-cache
+.php-cs-fixer.cache

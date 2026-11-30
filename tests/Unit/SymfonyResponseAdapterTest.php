@@ -1,4 +1,5 @@
 <?php
+
 // SymfonyResponseAdapterTest.php
 // Unit tests for the SymfonyResponseAdapter.
 

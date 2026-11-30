@@ -3,6 +3,7 @@
 /**
  * Unit tests for the FeedFactory class.
  */
+
 test('FeedFactory can create a Feed instance', function () {
     $feed = \Rumenx\Feed\FeedFactory::create();
     expect($feed)->toBeInstanceOf(\Rumenx\Feed\Feed::class);

@@ -6,23 +6,44 @@ describe('Feed render branches', function () {
     it('returns cached response if cache hit', function () {
         $feed = new Feed([
             'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-                public function has(string $key): bool { return $key === 'cache-key'; }
-                public function get(string $key, mixed $default = null): mixed {
-                    if ($key === 'cache-key') return 'CACHED';
-                    if ($key === 'cache-key_ctype') return 'application/rss+xml';
+                public function has(string $key): bool
+                {
+                    return $key === 'cache-key';
+                }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    if ($key === 'cache-key') {
+                        return 'CACHED';
+                    }
+                    if ($key === 'cache-key_ctype') {
+                        return 'application/rss+xml';
+                    }
                     return null;
                 }
-                public function put(string $key, mixed $value, int $ttl): void {}
-                public function forget(string $key): void {}
+                public function put(string $key, mixed $value, int $ttl): void
+                {
+                }
+                public function forget(string $key): void
+                {
+                }
             },
             'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-                public function get(string $key, mixed $default = null): mixed { return 'en'; }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    return 'en';
+                }
             },
             'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-                public function make(mixed $content, int $status = 200, array $headers = []): mixed { return ['content'=>$content,'headers'=>$headers,'status'=>$status]; }
+                public function make(mixed $content, int $status = 200, array $headers = []): mixed
+                {
+                    return ['content' => $content,'headers' => $headers,'status' => $status];
+                }
             },
             'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-                public function make(string $view, array $data = []): mixed { return $view; }
+                public function make(string $view, array $data = []): mixed
+                {
+                    return $view;
+                }
             },
         ]);
         $feed->setCache(10, 'cache-key');
@@ -35,19 +56,38 @@ describe('Feed render branches', function () {
     it('uses custom view and ctype', function () {
         $feed = new Feed([
             'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-                public function has(string $key): bool { return false; }
-                public function get(string $key, mixed $default = null): mixed { return null; }
-                public function put(string $key, mixed $value, int $ttl): void {}
-                public function forget(string $key): void {}
+                public function has(string $key): bool
+                {
+                    return false;
+                }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    return null;
+                }
+                public function put(string $key, mixed $value, int $ttl): void
+                {
+                }
+                public function forget(string $key): void
+                {
+                }
             },
             'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-                public function get(string $key, mixed $default = null): mixed { return 'en'; }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    return 'en';
+                }
             },
             'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-                public function make(mixed $content, int $status = 200, array $headers = []): mixed { return ['content'=>$content,'headers'=>$headers,'status'=>$status]; }
+                public function make(mixed $content, int $status = 200, array $headers = []): mixed
+                {
+                    return ['content' => $content,'headers' => $headers,'status' => $status];
+                }
             },
             'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-                public function make(string $view, array $data = []): mixed { return $view; }
+                public function make(string $view, array $data = []): mixed
+                {
+                    return $view;
+                }
             },
         ]);
         $feed->setCustomView('custom-view');
@@ -60,21 +100,41 @@ describe('Feed render branches', function () {
     it('sets caching and cacheKey when passed as render arguments', function () {
         $feed = new Feed([
             'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-                public function has(string $key): bool { return false; }
-                public function get(string $key, mixed $default = null): mixed { return null; }
-                public function put(string $key, mixed $value, int $ttl): void {}
-                public function forget(string $key): void {}
+                public function has(string $key): bool
+                {
+                    return false;
+                }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    return null;
+                }
+                public function put(string $key, mixed $value, int $ttl): void
+                {
+                }
+                public function forget(string $key): void
+                {
+                }
             },
             'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-                public function get(string $key, mixed $default = null): mixed { return 'en'; }
+                public function get(string $key, mixed $default = null): mixed
+                {
+                    return 'en';
+                }
             },
             'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-                public function make(mixed $content, int $status = 200, array $headers = []): mixed { return ['content'=>$content,'headers'=>$headers,'status'=>$status]; }
+                public function make(mixed $content, int $status = 200, array $headers = []): mixed
+                {
+                    return ['content' => $content,'headers' => $headers,'status' => $status];
+                }
             },
             'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-                public function make(string $view, array $data = []): mixed {
+                public function make(string $view, array $data = []): mixed
+                {
                     return new class {
-                        public function render() { return 'RENDERED'; }
+                        public function render()
+                        {
+                            return 'RENDERED';
+                        }
                     };
                 }
             },

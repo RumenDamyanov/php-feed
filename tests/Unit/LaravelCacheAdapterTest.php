@@ -1,4 +1,5 @@
 <?php
+
 // FeedCacheInterfaceTest.php
 // Unit tests for FeedCacheInterface implementations.
 
@@ -52,9 +53,9 @@ describe('LaravelCacheAdapter', function () {
         $adapter = new LaravelCacheAdapter($repo);
         $adapter->put('int', 123, 10);
         $adapter->put('arr', [1,2,3], 10);
-        $adapter->put('obj', (object)['a'=>1], 10);
+        $adapter->put('obj', (object)['a' => 1], 10);
         expect($adapter->get('int'))->toBe(123);
         expect($adapter->get('arr'))->toBe([1,2,3]);
-        expect($adapter->get('obj'))->toEqual((object)['a'=>1]);
+        expect($adapter->get('obj'))->toEqual((object)['a' => 1]);
     });
 });

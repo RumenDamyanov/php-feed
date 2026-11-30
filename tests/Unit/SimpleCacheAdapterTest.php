@@ -3,6 +3,7 @@
 /**
  * Unit tests for the SimpleCacheAdapter class.
  */
+
 test('SimpleCacheAdapter can be instantiated', function () {
     $adapter = new \Rumenx\Feed\SimpleCacheAdapter();
     expect($adapter)->toBeInstanceOf(\Rumenx\Feed\SimpleCacheAdapter::class);

@@ -3,6 +3,7 @@
 /**
  * Unit tests for the SimpleConfigAdapter class.
  */
+
 test('SimpleConfigAdapter can be instantiated', function () {
     $adapter = new \Rumenx\Feed\SimpleConfigAdapter();
     expect($adapter)->toBeInstanceOf(\Rumenx\Feed\SimpleConfigAdapter::class);

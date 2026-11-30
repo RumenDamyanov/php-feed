@@ -34,14 +34,18 @@ class SimpleViewAdapter implements FeedViewInterface
         }
 
         // Return object that has a render method for compatibility
-        return new class($content) {
-            public function __construct(private string $content) {}
+        return new class ($content) {
+            public function __construct(private string $content)
+            {
+            }
 
-            public function render(): string {
+            public function render(): string
+            {
                 return $this->content;
             }
 
-            public function __toString(): string {
+            public function __toString(): string
+            {
                 return $this->content;
             }
         };

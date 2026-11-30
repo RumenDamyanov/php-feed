@@ -3,6 +3,7 @@
 /**
  * Unit tests for the SimpleResponseAdapter class.
  */
+
 test('SimpleResponseAdapter can be instantiated', function () {
     $adapter = new \Rumenx\Feed\SimpleResponseAdapter();
     expect($adapter)->toBeInstanceOf(\Rumenx\Feed\SimpleResponseAdapter::class);

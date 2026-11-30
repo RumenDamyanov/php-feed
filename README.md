@@ -1,12 +1,28 @@
-# PHP Feed (Framework-Agnostic)
+# **[php-feed](https://github.com/RumenDamyanov/php-feed) package**
 
-[![CI](https://github.com/RumenDamyanov/php-feed/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/RumenDamyanov/php-feed/actions/workflows/ci.yml)
+[![CI](https://github.com/RumenDamyanov/php-feed/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/ci.yml)
+[![Analyze](https://github.com/RumenDamyanov/php-feed/actions/workflows/analyze.yml/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/analyze.yml)
+[![Style](https://github.com/RumenDamyanov/php-feed/actions/workflows/style.yml/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/style.yml)
+[![CodeQL](https://github.com/RumenDamyanov/php-feed/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/github-code-scanning/codeql)
+[![Dependabot](https://github.com/RumenDamyanov/php-feed/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/dependabot/dependabot-updates)
 [![codecov](https://codecov.io/gh/RumenDamyanov/php-feed/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/php-feed)
-[![PHP Version Require](http://poser.pugx.org/rumenx/php-feed/require/php)](https://packagist.org/packages/rumenx/php-feed)
-[![Latest Stable Version](http://poser.pugx.org/rumenx/php-feed/v)](https://packagist.org/packages/rumenx/php-feed)
-[![License](http://poser.pugx.org/rumenx/php-feed/license)](https://packagist.org/packages/rumenx/php-feed)
 
 A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PHP project. Generate RSS and Atom feeds with full caching support and customizable views.
+
+## 📦 Part of the Feed Family
+
+- 🐘 **[php-feed](https://github.com/RumenDamyanov/php-feed)** - PHP 8.3+ implementation with Laravel and Symfony support (this package)
+- 📘 **[npm-feed](https://github.com/RumenDamyanov/npm-feed)** - TypeScript implementation for Node.js
+- 🔷 **[go-feed](https://github.com/RumenDamyanov/go-feed)** - Go implementation
+
+## 🔗 Recommended Projects
+
+- 📅 **[php-calendar](https://github.com/RumenDamyanov/php-calendar)** - RFC 5545 calendar files for Laravel, Symfony, and plain PHP
+- 🤖 **[php-chatbot](https://github.com/RumenDamyanov/php-chatbot)** - AI chat completions for PHP applications
+- 🌍 **[php-geolocation](https://github.com/RumenDamyanov/php-geolocation)** - Cloudflare visitor country, language, and client headers
+- 🔍 **[php-seo](https://github.com/RumenDamyanov/php-seo)** - Meta tags, structured data, and SEO helpers
+- 🗺️ **[php-sitemap](https://github.com/RumenDamyanov/php-sitemap)** - XML, HTML, text, and Google News sitemaps
+- 👤 **[php-vcard](https://github.com/RumenDamyanov/php-vcard)** - vCard contact files for PHP applications
 
 ## Features
 
@@ -234,28 +250,22 @@ echo $feed->render('rss');
 composer test
 
 # Run tests with coverage
-composer test:coverage
+composer coverage
 
-# Run tests with HTML coverage report
-composer test:coverage-html
+# Generate an HTML coverage report
+composer coverage-html
 
-# Watch tests (automatically re-run on file changes)
-composer test:watch
+# Run static analysis
+composer analyze
 
-# Static analysis with PHPStan
-composer analyse
-
-# Check code style (PSR-12)
+# Check code style
 composer style
 
-# Fix code style automatically
-composer style:fix
+# Fix code style
+composer fix
 
-# Run all checks (tests + analysis + style)
-composer check
-
-# Run CI checks (coverage + analysis + style)
-composer ci
+# Run tests, analysis, and style
+composer quality
 ```
 
 ## API Reference

@@ -1,4 +1,5 @@
 <?php
+
 use Rumenx\Feed\Feed;
 
 test('feed link static method generates correct link', function () {

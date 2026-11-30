@@ -3,6 +3,7 @@
 /**
  * Unit tests for the SimpleViewAdapter class.
  */
+
 test('SimpleViewAdapter can be instantiated', function () {
     $adapter = new \Rumenx\Feed\SimpleViewAdapter();
     expect($adapter)->toBeInstanceOf(\Rumenx\Feed\SimpleViewAdapter::class);

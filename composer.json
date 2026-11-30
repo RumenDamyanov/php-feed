@@ -1,77 +1,82 @@
 {
-	"name": "rumenx/php-feed",
-	"description": "Framework-agnostic PHP Feed generator for Laravel, Symfony, and more.",
-	"homepage": "https://github.com/RumenDamyanov/php-feed",
-	"keywords": ["php", "feed", "rss", "atom", "laravel", "symfony", "generator"],
-	"license": "MIT",
-	"authors": [
-		{
-			"name": "Rumen Damyanov",
-			"email": "contact@rumenx.com",
-			"role": "Developer",
-			"homepage": "https://rumenx.com"
-		}
-	],
-	"support": {
-		"issues": "https://github.com/RumenDamyanov/php-feed/issues",
-		"source": "https://github.com/RumenDamyanov/php-feed",
-                "wiki": "https://github.com/RumenDamyanov/php-feed/wiki"
-	},
-        "funding": [
-               {
-                        "type": "github",
-                        "url": "https://github.com/sponsors/RumenDamyanov"
-                }
+    "name": "rumenx/php-feed",
+    "description": "Framework-agnostic PHP Feed generator for Laravel, Symfony, and more.",
+    "homepage": "https://github.com/RumenDamyanov/php-feed",
+    "keywords": [
+        "php",
+        "feed",
+        "rss",
+        "atom",
+        "laravel",
+        "symfony",
+        "generator"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Rumen Damyanov",
+            "email": "contact@rumenx.com",
+            "role": "Developer",
+            "homepage": "https://rumenx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/RumenDamyanov/php-feed/issues",
+        "source": "https://github.com/RumenDamyanov/php-feed",
+        "wiki": "https://github.com/RumenDamyanov/php-feed/wiki"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/RumenDamyanov"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "laravel/framework": "^12",
+        "orchestra/testbench": "^10",
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0",
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/cache": "^7.3 || ^8.1",
+        "symfony/dependency-injection": "^7.3 || ^8.1",
+        "symfony/http-foundation": "^7.0",
+        "symfony/templating": "^6.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rumenx\\Feed\\": "src/Rumenx/Feed/"
+        }
+    },
+    "suggest": {
+        "laravel/framework": "For Laravel integration",
+        "symfony/http-foundation": "For Symfony integration"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "test": "pest",
+        "coverage": "pest --coverage",
+        "coverage-html": "pest --coverage-html=build/coverage-html --coverage-clover=coverage.xml",
+        "analyze": "phpstan analyse --configuration=phpstan.neon",
+        "style": "phpcs --standard=phpcs.xml src tests",
+        "style-fix": "phpcbf --standard=phpcs.xml src tests",
+        "quality": [
+            "@test",
+            "@analyze",
+            "@style"
         ],
-	"require": {
-		"php": "^8.3"
-	},
-	"require-dev": {
-		"laravel/framework": "^12",
-		"symfony/http-foundation": "^7.0",
-		"phpunit/phpunit": "^12.0",
-		"pestphp/pest": "^4.0",
-		"orchestra/testbench": "^10",
-		"symfony/cache": "^7.3 || ^8.1",
-		"symfony/dependency-injection": "^7.3 || ^8.1",
-		"symfony/templating": "^6.4",
-		"phpstan/phpstan": "^2.1",
-		"squizlabs/php_codesniffer": "^4.0"
-	},
-	"autoload": {
-		"psr-4": {
-			"Rumenx\\Feed\\": "src/Rumenx/Feed/"
-		}
-	},
-	"suggest": {
-		"laravel/framework": "For Laravel integration",
-		"symfony/http-foundation": "For Symfony integration"
-	},
-	"minimum-stability": "stable",
-	"prefer-stable": true,
-	"config": {
-		"allow-plugins": {
-			"pestphp/pest-plugin": true
-		}
-	},
-	"scripts": {
-		"test": "pest",
-		"test:coverage": "pest --coverage",
-		"test:coverage-html": "pest --coverage-html",
-		"test:watch": "pest --watch",
-		"analyse": "phpstan analyse --level=6 -c phpstan.neon",
-		"format": "pint",
-		"style": "phpcs --standard=PSR12 src/",
-		"style:fix": "phpcbf --standard=PSR12 src/",
-		"check": [
-			"@test",
-			"@analyse",
-			"@style"
-		],
-		"ci": [
-			"@test:coverage",
-			"@analyse",
-			"@style"
-		]
-	}
+        "fix": "@style-fix"
+    },
+    "type": "library"
 }

@@ -1,4 +1,5 @@
 <?php
+
 // FeedSettersTest.php
 // Feature tests for Feed setters, getters, and addItem logic.
 
@@ -10,22 +11,42 @@ use Rumenx\Feed\Feed;
  * These tests verify the correct behavior of Feed's setters, getters, and addItem logic,
  * including edge cases for subtitle and constructor dependency validation.
  */
+
 test('feed setters and getters work', function () {
     $feed = new Feed([
         'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-            public function has(string $key): bool { return false; }
-            public function get(string $key, $default = null): mixed { return $default; }
-            public function put(string $key, mixed $value, int $ttl): void {}
-            public function forget(string $key): void {}
+            public function has(string $key): bool
+            {
+                return false;
+            }
+            public function get(string $key, $default = null): mixed
+            {
+                return $default;
+            }
+            public function put(string $key, mixed $value, int $ttl): void
+            {
+            }
+            public function forget(string $key): void
+            {
+            }
         },
         'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-            public function get(string $key, $default = null): mixed { return $default; }
+            public function get(string $key, $default = null): mixed
+            {
+                return $default;
+            }
         },
         'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-            public function make(mixed $content, int $status = 200, array $headers = []): mixed { return $content; }
+            public function make(mixed $content, int $status = 200, array $headers = []): mixed
+            {
+                return $content;
+            }
         },
         'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-            public function make(string $view, array $data = []): mixed { return 'view:'.$view; }
+            public function make(string $view, array $data = []): mixed
+            {
+                return 'view:' . $view;
+            }
         },
     ]);
     $feed->setTitle('Title');
@@ -69,19 +90,38 @@ test('feed setters and getters work', function () {
 // Uncovered: test default values for all getters
 $feed2 = new Feed([
     'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-        public function has(string $key): bool { return false; }
-        public function get(string $key, $default = null): mixed { return $default; }
-        public function put(string $key, mixed $value, int $ttl): void {}
-        public function forget(string $key): void {}
+        public function has(string $key): bool
+        {
+            return false;
+        }
+        public function get(string $key, $default = null): mixed
+        {
+            return $default;
+        }
+        public function put(string $key, mixed $value, int $ttl): void
+        {
+        }
+        public function forget(string $key): void
+        {
+        }
     },
     'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-        public function get(string $key, $default = null): mixed { return $default; }
+        public function get(string $key, $default = null): mixed
+        {
+            return $default;
+        }
     },
     'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-        public function make(mixed $content, int $status = 200, array $headers = []): mixed { return $content; }
+        public function make(mixed $content, int $status = 200, array $headers = []): mixed
+        {
+            return $content;
+        }
     },
     'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-        public function make(string $view, array $data = []): mixed { return 'view:'.$view; }
+        public function make(string $view, array $data = []): mixed
+        {
+            return 'view:' . $view;
+        }
     },
 ]);
 // Only test properties that are not set by default in Feed's constructor
@@ -103,19 +143,38 @@ expect($feed2->getDuration())->toBeNull();
 test('feed addItem processes subtitle if feed subtitle is empty string (branch coverage)', function () {
     $feed = new Feed([
         'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-            public function has(string $key): bool { return false; }
-            public function get(string $key, $default = null): mixed { return $default; }
-            public function put(string $key, mixed $value, int $ttl): void {}
-            public function forget(string $key): void {}
+            public function has(string $key): bool
+            {
+                return false;
+            }
+            public function get(string $key, $default = null): mixed
+            {
+                return $default;
+            }
+            public function put(string $key, mixed $value, int $ttl): void
+            {
+            }
+            public function forget(string $key): void
+            {
+            }
         },
         'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-            public function get(string $key, $default = null): mixed { return $default; }
+            public function get(string $key, $default = null): mixed
+            {
+                return $default;
+            }
         },
         'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-            public function make(mixed $content, int $status = 200, array $headers = []): mixed { return $content; }
+            public function make(mixed $content, int $status = 200, array $headers = []): mixed
+            {
+                return $content;
+            }
         },
         'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-            public function make(string $view, array $data = []): mixed { return 'view:'.$view; }
+            public function make(string $view, array $data = []): mixed
+            {
+                return 'view:' . $view;
+            }
         },
     ]);
     // Set subtitle to empty string
@@ -134,19 +193,38 @@ test('Feed constructor throws if required dependency is missing', function () {
     foreach (["cache", "config", "response", "view"] as $dep) {
         $params = [
             'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-                public function has(string $key): bool { return false; }
-                public function get(string $key, $default = null): mixed { return $default; }
-                public function put(string $key, mixed $value, int $ttl): void {}
-                public function forget(string $key): void {}
+                public function has(string $key): bool
+                {
+                    return false;
+                }
+                public function get(string $key, $default = null): mixed
+                {
+                    return $default;
+                }
+                public function put(string $key, mixed $value, int $ttl): void
+                {
+                }
+                public function forget(string $key): void
+                {
+                }
             },
             'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-                public function get(string $key, $default = null): mixed { return $default; }
+                public function get(string $key, $default = null): mixed
+                {
+                    return $default;
+                }
             },
             'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-                public function make(mixed $content, int $status = 200, array $headers = []): mixed { return $content; }
+                public function make(mixed $content, int $status = 200, array $headers = []): mixed
+                {
+                    return $content;
+                }
             },
             'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-                public function make(string $view, array $data = []): mixed { return 'view:'.$view; }
+                public function make(string $view, array $data = []): mixed
+                {
+                    return 'view:' . $view;
+                }
             },
         ];
         unset($params[$dep]);

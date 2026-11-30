@@ -1,4 +1,5 @@
 <?php
+
 // SymfonyViewAdapterTest.php
 // Unit tests for the SymfonyViewAdapter.
 
@@ -19,9 +20,18 @@ describe('SymfonyViewAdapter', function () {
             test()->markTestSkipped('symfony/templating is not available or deprecated.');
         }
         $engine = new class implements \Symfony\Component\Templating\EngineInterface {
-            public function render(string|\Symfony\Component\Templating\TemplateReferenceInterface $name, array $parameters = []): string { return $name . json_encode($parameters); }
-            public function exists(string|\Symfony\Component\Templating\TemplateReferenceInterface $name): bool { return true; }
-            public function supports(string|\Symfony\Component\Templating\TemplateReferenceInterface $name): bool { return true; }
+            public function render(string|\Symfony\Component\Templating\TemplateReferenceInterface $name, array $parameters = []): string
+            {
+                return $name . json_encode($parameters);
+            }
+            public function exists(string|\Symfony\Component\Templating\TemplateReferenceInterface $name): bool
+            {
+                return true;
+            }
+            public function supports(string|\Symfony\Component\Templating\TemplateReferenceInterface $name): bool
+            {
+                return true;
+            }
         };
         $adapter = new \Rumenx\Feed\Symfony\SymfonyViewAdapter($engine);
         $result = $adapter->make('foo', ['bar' => 'baz']);

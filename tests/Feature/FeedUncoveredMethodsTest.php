@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/../../src/Rumenx/Feed/Feed.php';
 
 use Rumenx\Feed\Feed;
@@ -11,19 +12,38 @@ describe('Feed uncovered methods', function () {
     // Minimal valid config for Feed
     $config = [
         'cache' => new class implements \Rumenx\Feed\FeedCacheInterface {
-            public function has(string $key): bool { return false; }
-            public function get(string $key, mixed $default = null): mixed { return $default; }
-            public function put(string $key, mixed $value, int $ttl): void {}
-            public function forget(string $key): void {}
+            public function has(string $key): bool
+            {
+                return false;
+            }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $default;
+            }
+            public function put(string $key, mixed $value, int $ttl): void
+            {
+            }
+            public function forget(string $key): void
+            {
+            }
         },
         'config' => new class implements \Rumenx\Feed\FeedConfigInterface {
-            public function get(string $key, mixed $default = null): mixed { return $default; }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $default;
+            }
         },
         'response' => new class implements \Rumenx\Feed\FeedResponseInterface {
-            public function make(mixed $content, int $status = 200, array $headers = []): mixed { return $content; }
+            public function make(mixed $content, int $status = 200, array $headers = []): mixed
+            {
+                return $content;
+            }
         },
         'view' => new class implements \Rumenx\Feed\FeedViewInterface {
-            public function make(string $view, array $data = []): mixed { return ''; }
+            public function make(string $view, array $data = []): mixed
+            {
+                return '';
+            }
         },
     ];
 
@@ -80,12 +100,15 @@ describe('Feed uncovered methods', function () {
         // Timestamp
         $feed->setDateFormat('timestamp');
         $ts = strtotime('2020-01-01 12:00:00');
-        expect($feed->formatDate($ts, 'atom'))->toBe(date('c', strtotime('@'.$ts)));
-        expect($feed->formatDate($ts, 'rss'))->toBe(date('D, d M Y H:i:s O', strtotime('@'.$ts)));
+        expect($feed->formatDate($ts, 'atom'))->toBe(date('c', strtotime('@' . $ts)));
+        expect($feed->formatDate($ts, 'rss'))->toBe(date('D, d M Y H:i:s O', strtotime('@' . $ts)));
         // Carbon (simulate with DateTime object with toDateTimeString)
         $feed->setDateFormat('carbon');
         $carbon = new class {
-            public function toDateTimeString() { return '2020-01-01 12:00:00'; }
+            public function toDateTimeString()
+            {
+                return '2020-01-01 12:00:00';
+            }
         };
         expect($feed->formatDate($carbon, 'atom'))->toBe(date('c', strtotime('2020-01-01 12:00:00')));
         expect($feed->formatDate($carbon, 'rss'))->toBe(date('D, d M Y H:i:s O', strtotime('2020-01-01 12:00:00')));

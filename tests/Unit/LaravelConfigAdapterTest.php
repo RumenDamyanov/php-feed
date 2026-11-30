@@ -1,4 +1,5 @@
 <?php
+
 // LaravelConfigAdapterTest.php
 // Unit tests for the LaravelConfigAdapter.
 
