@@ -92,5 +92,5 @@ test('feed render rejects a format that is not atom or rss', function () {
     ]);
 
     expect(fn () => $feed->render('../config/config'))->toThrow(\InvalidArgumentException::class, 'Unsupported feed format');
-    expect(fn () => $feed->render('json'))->toThrow(\InvalidArgumentException::class, 'Unsupported feed format');
+    expect(fn () => $feed->render('yaml'))->toThrow(\InvalidArgumentException::class, 'Unsupported feed format');
 });

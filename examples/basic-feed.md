@@ -1,6 +1,6 @@
 # Basic Feed Example
 
-This example shows the simplest way to create RSS and Atom feeds using the php-feed package.
+This example shows the simplest way to create RSS, Atom, and JSON Feed documents using the php-feed package.
 
 ## Quick Start
 
@@ -53,6 +53,10 @@ $rssXml = $feed->render('rss');
 
 // Generate Atom 1.0 feed  
 $atomXml = $feed->render('atom');
+
+// Generate JSON Feed 1.1
+$feed->setFeedUrl('https://example.com/feed.json');
+$json = $feed->toJsonFeed();
 ```
 
 ## Adding Multiple Items at Once

@@ -11,7 +11,7 @@ use Rumenx\Feed\FeedViewInterface;
  * Feed generator class for laravel-feed package.
  *
  * This class is responsible for creating and rendering feeds in various formats
- * such as Atom and RSS. It supports caching, custom views, and various feed
+ * such as Atom, RSS, and JSON Feed. It supports caching, custom views, and various feed
  * configurations like title, description, link, and more.
  */
 
@@ -21,6 +21,7 @@ class Feed
     public const DEFAULT_FORMAT = 'atom';
     public const FORMAT_ATOM = 'application/atom+xml';
     public const FORMAT_RSS = 'application/rss+xml';
+    public const FORMAT_JSON = 'application/feed+json';
     public const DEFAULT_CACHE_KEY = 'laravel-feed';
     public const DEFAULT_SHORTENING_LIMIT = 150;
     public const DEFAULT_DATE_FORMAT = 'datetime';
@@ -46,6 +47,16 @@ class Feed
     private string $charset = 'utf-8';
     private ?string $ctype = null;
     private ?string $duration = null;
+    private ?string $feedUrl = null;
+    private ?string $favicon = null;
+    private ?string $userComment = null;
+    private ?string $nextUrl = null;
+    private ?bool $expired = null;
+    private ?string $author = null;
+    /** @var array<int, array<string, mixed>> */
+    private array $hubs = [];
+    /** @var array<string, mixed> */
+    private array $extensions = [];
     /** @var array<string, string> */
     private array $namespaces = [];
 
@@ -118,7 +129,7 @@ class Feed
 
     /**
      * Returns aggregated feed with all items from $items array
-     * @param string|null $format (options: 'atom', 'rss')
+     * @param string|null $format (options: 'atom', 'rss', 'json')
      * @param int|null $cache (0 - turns off the cache)
      * @param string|null $key
      * @return mixed
@@ -126,8 +137,11 @@ class Feed
     public function render(?string $format = null, ?int $cache = null, ?string $key = null): mixed
     {
         $format = $format ?? self::DEFAULT_FORMAT;
-        if (!in_array($format, ['atom', 'rss'], true)) {
+        if (!in_array($format, ['atom', 'rss', 'json'], true)) {
             throw new \InvalidArgumentException("Unsupported feed format: {$format}");
+        }
+        if ($format === 'json') {
+            return $this->renderJson($cache, $key);
         }
         if ($cache === 0 || ($cache === null && $this->caching === 0)) {
             $this->clearCache();
@@ -194,7 +208,11 @@ class Feed
 
     public static function link(string $url, string $type = 'atom', ?string $title = null, ?string $lang = null): string
     {
-        $type = in_array($type, ['rss', 'atom'], true) ? 'application/' . $type . '+xml' : $type;
+        if ($type === 'json') {
+            $type = self::FORMAT_JSON;
+        } elseif (in_array($type, ['rss', 'atom'], true)) {
+            $type = 'application/' . $type . '+xml';
+        }
         $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $titleAttr = $title !== null && $title !== '' ? ' title="' . $escape($title) . '"' : '';
         $langAttr = $lang !== null && $lang !== '' ? ' hreflang="' . $escape($lang) . '"' : '';
@@ -451,5 +469,113 @@ class Feed
     public static function escapeCdata(string $value): string
     {
         return str_replace(']]>', ']]&gt;', $value);
+    }
+
+    public function setFeedUrl(?string $feedUrl): void
+    {
+        $this->feedUrl = $feedUrl;
+    }
+
+    public function getFeedUrl(): ?string
+    {
+        return $this->feedUrl;
+    }
+
+    public function setFavicon(?string $favicon): void
+    {
+        $this->favicon = $favicon;
+    }
+
+    public function setUserComment(?string $userComment): void
+    {
+        $this->userComment = $userComment;
+    }
+
+    public function setNextUrl(?string $nextUrl): void
+    {
+        $this->nextUrl = $nextUrl;
+    }
+
+    public function setExpired(bool $expired): void
+    {
+        $this->expired = $expired;
+    }
+
+    public function setAuthor(?string $author): void
+    {
+        $this->author = $author;
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $hubs
+     */
+    public function setHubs(array $hubs): void
+    {
+        $this->hubs = $hubs;
+    }
+
+    public function addExtension(string $name, mixed $value): void
+    {
+        $this->extensions[$name] = $value;
+    }
+
+    public function toJsonFeed(): string
+    {
+        $this->lang = $this->lang ?: $this->configRepository->get('application.language');
+        $this->link = $this->link ?: $this->configRepository->get('application.url');
+
+        return JsonFeed::encode([
+            'title' => $this->title,
+            'description' => $this->description,
+            'link' => $this->link,
+            'feed_url' => $this->feedUrl,
+            'lang' => $this->lang,
+            'icon' => $this->icon,
+            'favicon' => $this->favicon,
+            'user_comment' => $this->userComment,
+            'next_url' => $this->nextUrl,
+            'expired' => $this->expired,
+            'author' => $this->author,
+            'hubs' => $this->hubs,
+            'extensions' => $this->extensions,
+        ], $this->items);
+    }
+
+    private function renderJson(?int $cache, ?string $key): mixed
+    {
+        if ($cache === 0 || ($cache === null && $this->caching === 0)) {
+            $this->clearCache();
+        }
+        if ($cache !== null && $cache > 0) {
+            $this->caching = $cache;
+        }
+        if ($key !== null) {
+            $this->cacheKey = $key;
+        }
+        $ctype = self::FORMAT_JSON;
+        if ($this->caching > 0 && $this->cache->has($this->cacheKey)) {
+            return $this->response->make(
+                $this->cache->get($this->cacheKey),
+                200,
+                ['Content-Type' => $this->cache->get($this->cacheKey . '_ctype') . '; charset=' . $this->charset]
+            );
+        }
+        $body = $this->toJsonFeed();
+        if ($this->caching > 0) {
+            $this->cache->put($this->cacheKey, $body, $this->caching);
+            $this->cache->put($this->cacheKey . '_ctype', $ctype, $this->caching);
+            return $this->response->make(
+                $body,
+                200,
+                ['Content-Type' => $ctype . '; charset=' . $this->charset]
+            );
+        }
+        $this->clearCache();
+
+        return $this->response->make(
+            $body,
+            200,
+            ['Content-Type' => $ctype . '; charset=' . $this->charset]
+        );
     }
 }

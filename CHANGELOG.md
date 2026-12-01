@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- JSON Feed 1.1 through `toJsonFeed()` and `render('json')`. `json` is an allowlisted format and is rendered directly, not as a view name.
+
 ## [1.1.0] - 2026-10-26
 
 ### Security

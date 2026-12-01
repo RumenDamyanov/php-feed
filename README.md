@@ -7,7 +7,7 @@
 [![Dependabot](https://github.com/RumenDamyanov/php-feed/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/RumenDamyanov/php-feed/actions/workflows/dependabot/dependabot-updates)
 [![codecov](https://codecov.io/gh/RumenDamyanov/php-feed/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/php-feed)
 
-A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PHP project. Generate RSS and Atom feeds with full caching support and customizable views.
+A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PHP project. Generate RSS, Atom, and JSON Feed 1.1 documents with caching support and customizable views.
 
 ## 📦 Part of the Feed Family
 
@@ -27,7 +27,7 @@ A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PH
 ## Features
 
 - 🚀 **Framework Agnostic**: Works with Laravel, Symfony, or any PHP project
-- 📡 **Multiple Formats**: RSS 2.0 and Atom 1.0 support
+- 📡 **Multiple Formats**: RSS 2.0, Atom 1.0, and [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/)
 - ⚡ **Caching**: Built-in caching support with framework adapters
 - 🎨 **Custom Views**: Use your own templates for feed generation
 - 🔧 **Dependency Injection**: Clean architecture with adapter pattern
@@ -212,6 +212,30 @@ $feed->addItem([
 header('Content-Type: application/xml');
 echo $feed->render('rss');
 ```
+
+### JSON Feed
+
+`render('json')` writes [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) with content type `application/feed+json`. `toJsonFeed()` returns the JSON string.
+
+```php
+$feed->setFeedUrl('https://example.com/feed.json');
+$feed->setAuthor('editor@example.com (Editor)');
+$feed->addItem([
+    'title' => 'First Post',
+    'author' => 'Ada Lovelace',
+    'link' => 'https://example.com/posts/first',
+    'guid' => 'https://example.com/posts/first',
+    'pubdate' => date('c'),
+    'description' => '<p>This is my first post.</p>',
+    'content_text' => 'This is my first post.',
+    'category' => ['news'],
+]);
+
+header('Content-Type: application/feed+json');
+echo $feed->toJsonFeed();
+```
+
+`setFeedUrl()` sets `feed_url`. `setLink()` becomes `home_page_url`. An item id is `guid`, `id`, or `link`. HTML in `description` is `content_html`. Plain text is `content_text`. Discovery links use `Feed::link($url, 'json', 'JSON Feed')`.
 
 **Advanced - Custom Adapters:**
 

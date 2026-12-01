@@ -19,6 +19,7 @@ Feed auto-discovery allows browsers and feed readers to automatically find your 
     <link rel="alternate" type="application/rss+xml" title="My Website RSS Feed" href="https://example.com/feed.xml">
     <!-- Atom Feed Discovery -->
     <link rel="alternate" type="application/atom+xml" title="My Website Atom Feed" href="https://example.com/feed.atom">
+    <link rel="alternate" type="application/feed+json" title="My Website JSON Feed" href="https://example.com/feed.json">
 </head>
 <body>
     <!-- Your content here -->

@@ -27,7 +27,9 @@ class SimpleViewAdapter implements FeedViewInterface
         $channel['rssLink'] = $channel['rssLink'] ?? 'http://localhost/feed';
         $channel['pubdate'] = $channel['pubdate'] ?? date('r');
 
-        if (str_contains($view, 'atom')) {
+        if (str_contains($view, 'json')) {
+            $content = JsonFeed::encode($channel, $items);
+        } elseif (str_contains($view, 'atom')) {
             $content = $this->generateAtom($items, $channel);
         } else {
             $content = $this->generateRss($items, $channel);
