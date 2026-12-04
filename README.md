@@ -14,6 +14,7 @@ A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PH
 - 🐘 **[php-feed](https://github.com/RumenDamyanov/php-feed)** - PHP 8.3+ implementation with Laravel and Symfony support (this package)
 - 📘 **[npm-feed](https://github.com/RumenDamyanov/npm-feed)** - TypeScript implementation for Node.js
 - 🔷 **[go-feed](https://github.com/RumenDamyanov/go-feed)** - Go implementation
+- 🦀 **[rust-feed](https://github.com/RumenDamyanov/rust-feed)** - Rust implementation
 
 ## 🔗 Recommended Projects
 
