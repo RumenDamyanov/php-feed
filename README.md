@@ -339,7 +339,7 @@ This package follows a clean architecture pattern with dependency injection:
 
 If you find this project useful, please consider supporting its development:
 
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/RumenDamyanov?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/RumenDamyanov)
+[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/RumenX/donate)
 
 Other ways to support:
 
@@ -368,4 +368,4 @@ This package is open-sourced software licensed under the [MIT License](LICENSE.m
 - [Changelog](CHANGELOG.md)
 - [Funding & Support](FUNDING.md)
 - [Issues](https://github.com/RumenDamyanov/php-feed/issues)
-- [GitHub Sponsors](.github/FUNDING.yml)
+- [Liberapay](https://liberapay.com/RumenX)

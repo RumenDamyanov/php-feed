@@ -1,38 +1,7 @@
 # Funding
 
-If you find this project useful and would like to support its development, there are several ways you can contribute:
+Support this project on [Liberapay](https://liberapay.com/RumenX).
 
-## GitHub Sponsors
+[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/RumenX/donate)
 
-Support this project through GitHub Sponsors:
-
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/RumenDamyanov?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/RumenDamyanov)
-
-## Other Ways to Support
-
-- ⭐ **Star this repository** to show your appreciation
-- 🐛 **Report bugs** and suggest improvements
-- 📖 **Contribute to documentation**
-- 💻 **Submit pull requests** with new features or fixes
-- 🔗 **Share this project** with others who might find it useful
-- 📝 **Write about this project** in blog posts or social media
-
-## Commercial Support
-
-For commercial support, consulting, or custom development services, please contact:
-
-- 📧 **Email**: [contact@rumenx.com](mailto:contact@rumenx.com)
-- 🐙 **GitHub**: [@RumenDamyanov](https://github.com/RumenDamyanov)
-
-## What Your Support Helps With
-
-Your contributions help with:
-
-- 🔧 **Maintenance and bug fixes**
-- ✨ **New feature development**
-- 📚 **Documentation improvements**
-- 🧪 **Testing and quality assurance**
-- 🚀 **Performance optimizations**
-- 🔒 **Security updates**
-
-Thank you for your support! Every contribution, no matter how small, is greatly appreciated and helps keep this project alive and growing.
+The button opens the donation form and does not prefill an amount. Liberapay accepts three optional query parameters on that URL: `amount`, `currency` (such as `EUR` or `USD`), and `period` (`weekly`, `monthly`, or `yearly`). For example, `https://liberapay.com/RumenX/donate?amount=5&currency=EUR&period=monthly` suggests €5 per month. The donor can still change every value.
