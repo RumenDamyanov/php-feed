@@ -33,19 +33,18 @@
         }
     ],
     "require": {
-        "php": ">=8.3"
+        "php": ">=8.4"
     },
     "require-dev": {
-        "laravel/framework": "^12",
-        "orchestra/testbench": "^10",
-        "pestphp/pest": "^4.0",
+        "laravel/framework": "^13.35",
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^5.4",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^12.0",
+        "phpunit/phpunit": "^13.4",
         "squizlabs/php_codesniffer": "^4.0",
         "symfony/cache": "^7.3 || ^8.1",
         "symfony/dependency-injection": "^7.3 || ^8.1",
-        "symfony/http-foundation": "^7.0",
-        "symfony/templating": "^6.4"
+        "symfony/http-foundation": "^8.1"
     },
     "autoload": {
         "psr-4": {

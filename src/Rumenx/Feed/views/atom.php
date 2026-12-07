@@ -3,7 +3,7 @@
     echo " " . $n;
                                          } ?>>
   <title><?php echo htmlspecialchars($channel['title']); ?></title>
-  <subtitle><?php echo htmlspecialchars($channel['subtitle']); ?></subtitle>
+  <subtitle><?php echo htmlspecialchars((string) ($channel['subtitle'] ?? '')); ?></subtitle>
   <link rel="alternate" type="text/html" href="<?php echo htmlspecialchars($channel['link']); ?>"/>
   <link rel="self" type="application/atom+xml" href="<?php echo htmlspecialchars($channel['rssLink']); ?>"/>
   <id><?php echo htmlspecialchars($channel['link']); ?></id>

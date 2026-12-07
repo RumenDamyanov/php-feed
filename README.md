@@ -11,7 +11,7 @@ A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PH
 
 ## 📦 Part of the Feed Family
 
-- 🐘 **[php-feed](https://github.com/RumenDamyanov/php-feed)** - PHP 8.3+ implementation with Laravel and Symfony support (this package)
+- 🐘 **[php-feed](https://github.com/RumenDamyanov/php-feed)** - PHP 8.4+ implementation with Laravel and Symfony support (this package)
 - 📘 **[npm-feed](https://github.com/RumenDamyanov/npm-feed)** - TypeScript implementation for Node.js
 - 🔷 **[go-feed](https://github.com/RumenDamyanov/go-feed)** - Go implementation
 - 🦀 **[rust-feed](https://github.com/RumenDamyanov/rust-feed)** - Rust implementation
@@ -24,6 +24,8 @@ A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PH
 - 🔍 **[php-seo](https://github.com/RumenDamyanov/php-seo)** - Meta tags, structured data, and SEO helpers
 - 🗺️ **[php-sitemap](https://github.com/RumenDamyanov/php-sitemap)** - XML, HTML, text, and Google News sitemaps
 - 👤 **[php-vcard](https://github.com/RumenDamyanov/php-vcard)** - vCard contact files for PHP applications
+- 🧮 **[php-assign](https://github.com/RumenDamyanov/php-assign)** - linear assignment for rectangular cost tables
+- 🔤 **[php-langid](https://github.com/RumenDamyanov/php-langid)** - language detection for text and files
 
 ## Features
 
@@ -34,11 +36,11 @@ A modern, framework-agnostic PHP Feed generator for Laravel, Symfony, and any PH
 - 🔧 **Dependency Injection**: Clean architecture with adapter pattern
 - ✅ **100% Test Coverage**: Thoroughly tested with Pest
 - 📋 **PSR-12 Compliant**: Follows modern PHP standards
-- 🔒 **Type Safe**: Full PHP 8.3+ type declarations
+- 🔒 **Type Safe**: Full PHP 8.4+ type declarations
 
 ## Requirements
 
-- PHP 8.3+ (security support until 31 Dec 2027; also tested on 8.4 and 8.5)
+- PHP 8.4+ (tested on 8.4, 8.5, and 8.6; PHP 8.3 stays on the previous release)
 - Composer
 
 ## Installation

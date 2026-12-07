@@ -49,7 +49,6 @@ test('feed shortening works', function () {
         'description' => '1234567890',
     ]);
     $items = (new \ReflectionClass($feed))->getProperty('items');
-    $items->setAccessible(true);
     $itemsArr = $items->getValue($feed);
     expect($itemsArr[0]['description'])->toBe('12345...');
 });

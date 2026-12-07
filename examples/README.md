@@ -54,7 +54,7 @@ For complete API documentation, see the main [README.md](../README.md) file.
 All examples have been updated for the new framework-agnostic architecture:
 
 - ✅ **Factory Method**: Use `FeedFactory::create()` instead of service providers
-- ✅ **Modern PHP**: PHP 8.3+ with strict typing and modern syntax
+- ✅ **Modern PHP**: PHP 8.4+ with strict typing and modern syntax
 - ✅ **Framework Agnostic**: Works with any framework or plain PHP
 - ✅ **Array-based Items**: Use `addItem([...])` instead of individual parameters
 - ✅ **Fluent Interface**: Chain methods for cleaner code

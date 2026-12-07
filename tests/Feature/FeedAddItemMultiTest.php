@@ -56,7 +56,6 @@ test('feed can add multiple items at once', function () {
         ]
     ]);
     $items = (new \ReflectionClass($feed))->getProperty('items');
-    $items->setAccessible(true);
     $itemsArr = $items->getValue($feed);
     expect($itemsArr)->toHaveCount(2);
     expect($itemsArr[0]['title'])->toBe('A');

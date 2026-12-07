@@ -51,7 +51,6 @@ describe('Feed setCache edge', function () {
         expect($feed->getCacheDuration())->toBe(0);
         // The cache->forget should have been called
         $cacheProp = (new \ReflectionClass($feed))->getProperty('cache');
-        $cacheProp->setAccessible(true);
         $cacheObj = $cacheProp->getValue($feed);
         expect($cacheObj->wasCleared())->toBeTrue();
     });

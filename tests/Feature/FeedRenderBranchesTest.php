@@ -144,9 +144,7 @@ describe('Feed render branches', function () {
         // Use reflection to check private properties
         $ref = new \ReflectionClass($feed);
         $caching = $ref->getProperty('caching');
-        $caching->setAccessible(true);
         $cacheKey = $ref->getProperty('cacheKey');
-        $cacheKey->setAccessible(true);
         expect($caching->getValue($feed))->toBe(42);
         expect($cacheKey->getValue($feed))->toBe('branch-key');
     });

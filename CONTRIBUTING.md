@@ -6,7 +6,7 @@ Thank you for considering contributing to PHP Feed! We welcome contributions fro
 
 ### Prerequisites
 
-- PHP 8.3+
+- PHP 8.4+
 - Composer
 - Git
 

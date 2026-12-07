@@ -5,11 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-07
 
 ### Added
 
 - JSON Feed 1.1 through `toJsonFeed()` and `render('json')`. `json` is an allowlisted format and is rendered directly, not as a view name.
+
+### Changed
+
+- Require PHP 8.4 or newer. PHP 8.3 stays on 1.1.x while upstream still ships security fixes, until 31 December 2027.
+- CI tests PHP 8.4, 8.5, and 8.6. Coverage is collected on 8.4.
+- Test with Pest 5 and PHPUnit 13.
+- Run Laravel integration tests on Laravel 13 and Symfony integration tests on Symfony 8.2, which Pest 5 requires.
+
+### Fixed
+
+- Render an empty Atom subtitle and an empty RSS language without passing null to `htmlspecialchars()`.
+- Accept any object with `render()` in `SymfonyViewAdapter`. The adapter no longer typehints the deprecated `symfony/templating` engine interface.
+
 
 ## [1.1.0] - 2026-10-26
 

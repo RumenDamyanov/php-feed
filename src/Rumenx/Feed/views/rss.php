@@ -28,7 +28,7 @@
     <?php if (!empty($channel['related'])) : ?>
     <webfeeds:related layout="card" target="browser"/>
     <?php endif; ?>
-    <language><?php echo htmlspecialchars($channel['lang']); ?></language>
+    <language><?php echo htmlspecialchars((string) ($channel['lang'] ?? '')); ?></language>
     <pubDate><?php echo htmlspecialchars($channel['pubdate']); ?></pubDate>
 
     <?php foreach ($items as $item) : ?>
